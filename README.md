@@ -1,0 +1,2 @@
+# palagai
+Sticky Notes Application
