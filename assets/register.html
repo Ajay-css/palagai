@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+
+  <title>Create Account | Palagai</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+
+<body>
+
+  <main class="auth-wrapper">
+
+    <section class="auth-visual">
+
+      <a href="./login.html" class="brand-logo">
+        Palagai<span>.</span>
+      </a>
+
+      <div class="visual-content">
+
+        <div class="visual-badge">
+          <iconify-icon icon="solar:stars-linear"></iconify-icon>
+          A little space for big ideas
+        </div>
+
+        <h1>
+          Your ideas deserve
+          <span>a place to stay.</span>
+        </h1>
+
+        <p class="visual-description">
+          Create your personal space, collect your thoughts,
+          save your favorite ideas and make every little note count.
+        </p>
+
+        <div class="sticky-scene">
+
+          <div class="floating-note note-yellow">
+            <span class="note-icon">
+              <iconify-icon icon="solar:lightbulb-linear"></iconify-icon>
+            </span>
+            <h3>Start with an idea.</h3>
+            <p>Every great thing begins somewhere.</p>
+          </div>
+
+          <div class="floating-note note-pink">
+            <span class="note-icon">
+              <iconify-icon icon="solar:heart-linear"></iconify-icon>
+            </span>
+            <h3>Keep what matters.</h3>
+            <p>Your thoughts, your space.</p>
+          </div>
+
+          <div class="floating-note note-blue">
+            <span class="note-icon">
+              <iconify-icon icon="solar:pen-new-square-linear"></iconify-icon>
+            </span>
+            <h3>Make it yours.</h3>
+            <p>Build your own little world.</p>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="visual-footer">
+        <span>© 2026 Palagai</span>
+        <span>Made for your thoughts.</span>
+      </div>
+
+    </section>
+
+    <section class="auth-form-panel register-panel">
+
+      <div class="auth-form-container register-container">
+
+        <div class="mobile-brand">
+          பலகை<span>.</span>
+        </div>
+
+        <div class="form-heading">
+
+          <div class="welcome-icon">
+            <iconify-icon icon="solar:user-plus-linear"></iconify-icon>
+          </div>
+
+          <h2>Create your account</h2>
+
+          <p>Let's make a little space for your thoughts.</p>
+
+        </div>
+
+        <form id="registerForm" class="auth-form register-form">
+
+          <div class="form-group">
+
+            <label for="name" class="auth-label">
+              Full name
+            </label>
+
+            <div class="input-wrapper">
+
+              <iconify-icon icon="solar:user-linear" class="input-icon"></iconify-icon>
+
+              <input type="text" id="name" class="auth-input" placeholder="Enter your full name" autocomplete="name"
+                maxlength="60" required>
+
+            </div>
+
+          </div>
+
+          <div class="form-group">
+
+            <label for="username" class="auth-label">
+              Username
+            </label>
+
+            <div class="input-wrapper">
+
+              <iconify-icon icon="solar:at-linear" class="input-icon"></iconify-icon>
+
+              <input type="text" id="username" class="auth-input" placeholder="Choose a username"
+                autocomplete="username" minlength="3" maxlength="20" pattern="[a-zA-Z0-9_]+" required>
+
+            </div>
+
+            <p class="input-hint">
+              3–20 characters. Letters, numbers and underscores only.
+            </p>
+
+          </div>
+
+          <div class="form-group">
+
+            <label for="email" class="auth-label">
+              Email address
+            </label>
+
+            <div class="input-wrapper">
+
+              <iconify-icon icon="solar:letter-linear" class="input-icon"></iconify-icon>
+
+              <input type="email" id="email" class="auth-input" placeholder="Enter your email address"
+                autocomplete="email" required>
+
+            </div>
+
+          </div>
+
+          <div class="form-group">
+
+            <label for="password" class="auth-label">
+              Password
+            </label>
+
+            <div class="input-wrapper">
+
+              <iconify-icon icon="solar:lock-keyhole-linear" class="input-icon"></iconify-icon>
+
+              <input type="password" id="password" class="auth-input" placeholder="Create a password"
+                autocomplete="new-password" minlength="8" required>
+
+              <button type="button" class="password-toggle" data-toggle-password="password" aria-label="Show password">
+                <iconify-icon data-password-icon icon="solar:eye-linear"></iconify-icon>
+              </button>
+
+            </div>
+
+            <p class="input-hint">
+              Use at least 8 characters.
+            </p>
+
+          </div>
+
+          <div class="form-group">
+
+            <label for="confirmPassword" class="auth-label">
+              Confirm password
+            </label>
+
+            <div class="input-wrapper">
+
+              <iconify-icon icon="solar:lock-password-linear" class="input-icon"></iconify-icon>
+
+              <input type="password" id="confirmPassword" class="auth-input" placeholder="Enter your password again"
+                autocomplete="new-password" minlength="8" required>
+
+              <button type="button" class="password-toggle" data-toggle-password="confirmPassword"
+                aria-label="Show password">
+                <iconify-icon data-password-icon icon="solar:eye-linear"></iconify-icon>
+              </button>
+
+            </div>
+
+          </div>
+
+          <div id="registerMessage" class="auth-message hidden" role="alert"></div>
+
+          <button type="submit" id="registerButton" class="auth-submit">
+            <span id="registerButtonText">Create account</span>
+
+            <iconify-icon icon="solar:arrow-right-linear" width="20"></iconify-icon>
+          </button>
+
+        </form>
+
+        <div class="auth-switch">
+          Already have an account?
+          <a href="./login.html">Sign in</a>
+        </div>
+
+        <div class="auth-bottom-text">
+          Your thoughts belong to you.
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <script type="module" src="./assets/js/register.js"></script>
+
+</body>
+
+</html>

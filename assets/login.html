@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+
+  <title>Login | Palagai</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+
+<body>
+
+  <main class="auth-wrapper">
+
+    <section class="auth-visual">
+
+      <a href="./login.html" class="brand-logo">
+        Palagai<span>.</span>
+      </a>
+
+      <div class="visual-content">
+
+        <div class="visual-badge">
+          <iconify-icon icon="solar:stars-linear"></iconify-icon>
+          Your thoughts, beautifully organized
+        </div>
+
+        <h1>
+          Make space for
+          <span>your thoughts.</span>
+        </h1>
+
+        <p class="visual-description">
+          A simple place to collect your ideas, organize your
+          thoughts and turn little notes into something meaningful.
+        </p>
+
+        <div class="sticky-scene">
+
+          <div class="floating-note note-yellow">
+            <span class="note-icon">
+              <iconify-icon icon="solar:lightbulb-linear"></iconify-icon>
+            </span>
+            <h3>Big ideas start small.</h3>
+            <p>Write it down before it flies away.</p>
+          </div>
+
+          <div class="floating-note note-pink">
+            <span class="note-icon">
+              <iconify-icon icon="solar:heart-linear"></iconify-icon>
+            </span>
+            <h3>Remember what matters.</h3>
+            <p>Your favorite thoughts, always close.</p>
+          </div>
+
+          <div class="floating-note note-blue">
+            <span class="note-icon">
+              <iconify-icon icon="solar:pen-new-square-linear"></iconify-icon>
+            </span>
+            <h3>Keep creating.</h3>
+            <p>One note at a time.</p>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="visual-footer">
+        <span>© 2026 Palagai</span>
+        <span>Made for your thoughts.</span>
+      </div>
+
+    </section>
+
+    <section class="auth-form-panel">
+
+      <div class="auth-form-container">
+
+        <div class="mobile-brand">
+          பலகை<span>.</span>
+        </div>
+
+        <div class="form-heading">
+
+          <!-- <div class="welcome-icon">
+            <iconify-icon icon="solar:user-avatar"></iconify-icon>
+          </div> -->
+
+          <h2>Welcome back!</h2>
+
+          <p>Pick up where your thoughts left off.</p>
+
+        </div>
+
+        <form id="loginForm" class="auth-form">
+
+          <div class="form-group">
+
+            <label for="email" class="auth-label">
+              Email address
+            </label>
+
+            <div class="input-wrapper">
+
+              <iconify-icon icon="solar:letter-linear" class="input-icon"></iconify-icon>
+
+              <input type="email" id="email" class="auth-input" placeholder="Enter your email address"
+                autocomplete="email" required>
+
+            </div>
+
+          </div>
+
+          <div class="form-group">
+
+            <div class="password-label-row">
+
+              <label for="password" class="auth-label">
+                Password
+              </label>
+
+              <button type="button" id="forgotPassword" class="forgot-link">
+                Forgot password?
+              </button>
+
+            </div>
+
+            <div class="input-wrapper">
+
+              <iconify-icon icon="solar:lock-keyhole-linear" class="input-icon"></iconify-icon>
+
+              <input type="password" id="password" class="auth-input" placeholder="Enter your password"
+                autocomplete="current-password" required>
+
+              <button type="button" id="togglePassword" class="password-toggle" aria-label="Show password">
+                <iconify-icon id="passwordIcon" icon="solar:eye-linear"></iconify-icon>
+              </button>
+
+            </div>
+
+          </div>
+
+          <div id="authMessage" class="auth-message hidden" role="alert"></div>
+
+          <button type="submit" id="loginButton" class="auth-submit">
+            <span id="loginButtonText">Sign in</span>
+
+            <iconify-icon icon="solar:arrow-right-linear" width="20"></iconify-icon>
+          </button>
+
+        </form>
+
+        <div class="auth-switch">
+          Don't have an account?
+          <a href="./register.html">Create account</a>
+        </div>
+
+        <div class="auth-bottom-text">
+          By continuing, you agree to use Palagai responsibly.
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <script type="module" src="./assets/js/login.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+
+  <title>Palagai — Your Notes Workspace</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+
+<body class="dashboard-body">
+
+  <div class="app-shell">
+
+    <aside class="sidebar" id="sidebar">
+
+      <a href="./index.html" class="brand">
+        <span class="brand-icon">
+          <iconify-icon icon="solar:documents-minimalistic-bold-duotone"></iconify-icon>
+        </span>
+        <span>பலகை<span class="brand-dot">.</span></span>
+      </a>
+
+      <div class="sidebar-navigation">
+
+        <p class="sidebar-heading">NAVIGATION</p>
+
+        <nav class="sidebar-nav">
+
+          <button class="nav-item active" data-view="all" type="button">
+            <iconify-icon icon="solar:widget-2-linear"></iconify-icon>
+            <span>All Notes</span>
+            <span id="allCount" class="nav-count">0</span>
+          </button>
+
+          <button class="nav-item" data-view="favorites" type="button">
+            <iconify-icon icon="solar:heart-linear"></iconify-icon>
+            <span>Favorites</span>
+          </button>
+
+          <button class="nav-item" data-view="recent" type="button">
+            <iconify-icon icon="solar:clock-circle-linear"></iconify-icon>
+            <span>Recent</span>
+          </button>
+
+          <button class="nav-item" data-view="shared" type="button">
+            <iconify-icon icon="solar:users-group-rounded-linear"></iconify-icon>
+            <span>Shared with me</span>
+          </button>
+
+        </nav>
+
+        <p class="sidebar-heading preferences-heading">PREFERENCES</p>
+
+        <nav class="sidebar-nav">
+
+          <button class="nav-item" id="settingsBtn" type="button">
+            <iconify-icon icon="solar:settings-linear"></iconify-icon>
+            <span>Settings</span>
+          </button>
+
+          <button class="nav-item" id="helpBtn" type="button">
+            <iconify-icon icon="solar:question-circle-linear"></iconify-icon>
+            <span>Help &amp; Support</span>
+          </button>
+
+        </nav>
+
+      </div>
+
+      <div class="sidebar-footer">
+
+        <div id="sidebarAvatar" class="user-avatar">P</div>
+
+        <div class="user-details">
+          <p id="sidebarName">பலகை User</p>
+          <p id="sidebarEmail">Loading account...</p>
+        </div>
+
+        <button id="logoutBtn" class="logout-button" type="button" title="Logout" aria-label="Logout">
+          <iconify-icon icon="solar:logout-2-linear"></iconify-icon>
+        </button>
+
+      </div>
+
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+
+        <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="Open sidebar">
+          <iconify-icon icon="solar:hamburger-menu-linear"></iconify-icon>
+        </button>
+
+        <div class="search-wrapper">
+          <div class="search-box">
+            <iconify-icon icon="solar:magnifer-linear"></iconify-icon>
+            <input id="searchInput" type="search" placeholder="Search your notes..." autocomplete="off">
+          </div>
+        </div>
+
+      </header>
+
+      <section class="dashboard-content">
+
+        <div class="page-heading">
+
+          <div>
+            <h1 id="sectionTitle">My Notes</h1>
+            <p id="sectionSubtitle">All your thoughts, in one place.</p>
+          </div>
+
+          <button id="headingCreateBtn" class="heading-create-button" type="button">
+            <iconify-icon icon="solar:add-circle-linear"></iconify-icon>
+            Create Note
+          </button>
+
+        </div>
+
+        <div class="notes-toolbar">
+          <p id="notesCount" class="notes-count">0 notes</p>
+          <p id="notesStatus" class="notes-status">Connecting to Firebase...</p>
+        </div>
+
+        <div id="notesGrid" class="notes-grid"></div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- NOTE MODAL -->
+
+  <div id="noteModal" class="modal-backdrop">
+
+    <div class="note-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+
+      <div class="modal-header">
+
+        <h2 id="modalTitle">Create a note</h2>
+
+        <button id="closeModalBtn" class="modal-close" type="button" aria-label="Close">
+          <iconify-icon icon="solar:close-circle-linear"></iconify-icon>
+        </button>
+
+      </div>
+
+      <form id="noteForm">
+
+        <label for="noteTitle">Title</label>
+
+        <input id="noteTitle" type="text" maxlength="100" placeholder="Give your note a title" required>
+
+        <label for="noteContent">Your note</label>
+
+        <textarea id="noteContent" rows="7" placeholder="Start writing your thoughts..." required></textarea>
+
+        <label>Note colour</label>
+
+        <div class="color-options">
+
+          <button type="button" class="color-choice active" data-color="yellow" aria-label="Yellow"></button>
+
+          <button type="button" class="color-choice" data-color="red" aria-label="Red"></button>
+
+          <button type="button" class="color-choice" data-color="green" aria-label="Green"></button>
+
+          <button type="button" class="color-choice" data-color="blue" aria-label="Blue"></button>
+
+          <button type="button" class="color-choice" data-color="black" aria-label="Black"></button>
+
+        </div>
+
+        <p id="noteError" class="form-error" role="alert"></p>
+
+        <div class="modal-actions">
+
+          <button id="cancelNoteBtn" type="button" class="cancel-button">
+            Cancel
+          </button>
+
+          <button id="saveNoteBtn" type="submit" class="save-note-button">
+            Save Note
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <!-- SHARE NOTE MODAL -->
+
+  <div id="shareModal" class="modal-backdrop">
+
+    <div class="note-modal share-modal" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+
+      <div class="modal-header">
+        <h2 id="shareModalTitle">Share Note</h2>
+
+        <button id="closeShareModal" class="modal-close" type="button" aria-label="Close">
+          <iconify-icon icon="solar:close-circle-linear"></iconify-icon>
+        </button>
+      </div>
+
+      <p id="shareNoteName" class="share-note-name"></p>
+
+      <form id="shareForm">
+
+        <label for="shareUsername">Palagai username</label>
+
+        <input id="shareUsername" type="text" placeholder="Enter username" autocomplete="off" required>
+
+        <label for="sharePermission">Permission</label>
+
+        <select id="sharePermission">
+          <option value="viewer">Viewer — Read only</option>
+          <option value="editor">Editor — Can edit note</option>
+        </select>
+
+        <p id="shareError" class="form-error" role="alert"></p>
+
+        <div class="modal-actions">
+          <button id="cancelShareBtn" type="button" class="cancel-button">
+            Cancel
+          </button>
+
+          <button id="confirmShareBtn" type="submit" class="save-note-button">
+            Share Note
+          </button>
+        </div>
+
+      </form>
+
+      <div class="shared-users-section">
+        <h3>People with access</h3>
+        <div id="sharedUsersList">
+          <p>No one has access yet.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script type="module" src="./assets/js/dashboard.js"></script>
+
+</body>
+
+</html>
